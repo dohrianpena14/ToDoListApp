@@ -1,0 +1,48 @@
+﻿@model IEnumerable<ToDoListApp.Models.Tarea>
+
+@{
+    ViewData["Title"] = "Tareas";
+}
+
+<h1>Tareas</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Crear Nueva Tarea</a>
+</p>
+
+<form method="get" class="mb-3">
+    <select name="estado" class="form-control">
+        <option value="">Todas</option>
+        <option value="Pendiente">Pendiente</option>
+        <option value="En Proceso">En Proceso</option>
+        <option value="Realizado">Realizado</option>
+    </select>
+    <br />
+    <button type="submit" class="btn btn-secondary">Filtrar</button>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Descripción</th>
+            <th>Estado</th>
+            <th>Fecha Límite</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Descripcion</td>
+                <td>@item.Estado</td>
+                <td>@item.FechaLimite.ToShortDateString()</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Detalles</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
